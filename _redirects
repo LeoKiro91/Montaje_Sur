@@ -1,3 +1,6 @@
 # Redirección amigable para el panel de administración
 /admin     /login.html     302
 /admin/    /login.html     302
+
+# Bloquear acceso público a scripts SQL de configuración
+/sql/*     /index.html     404!

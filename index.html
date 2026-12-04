@@ -9,17 +9,19 @@
     <meta name="author" content="Montajes Sur">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="theme-color" content="#070a12">
+    <link rel="canonical" href="https://www.montajessur.com.ar/">
 
     <!-- Verificación de Google Search Console -->
-    <meta name="google-site-verification" content="_mD6oew02Zjd1oEmixbu0kpJCcMJVwjZgAiIMunz1ek" />
+    <meta name="google-site-verification" content="_mD6oew02Zjd1oEmixbu0kpJCcMJVwjZgAiIMunz1ek">
 
     <!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_AR">
+    <meta property="og:url" content="https://www.montajessur.com.ar/">
     <meta property="og:site_name" content="Montajes Sur">
     <meta property="og:title" content="Montajes Sur | Hornos Industriales y Revestimientos Refractarios">
     <meta property="og:description" content="Más de 50 años de experiencia en la construcción, reparación y mantenimiento de hornos industriales y revestimientos refractarios en Argentina.">
-    <meta property="og:image" content="IMG/og-logo.jpg">
+    <meta property="og:image" content="https://www.montajessur.com.ar/IMG/og-logo.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/jpeg">
@@ -29,13 +31,18 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Montajes Sur | Hornos Industriales y Revestimientos Refractarios">
     <meta name="twitter:description" content="Soluciones integrales en revestimientos refractarios y hornos industriales con más de 50 años de trayectoria.">
-    <meta name="twitter:image" content="IMG/og-logo.jpg">
+    <meta name="twitter:image" content="https://www.montajessur.com.ar/IMG/og-logo.jpg">
 
     <!-- Favicon del sitio (Requisitos oficiales de Google Search: múltiplos de 48px cuadrados) -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Precarga de imagen principal (LCP) -->
+    <link rel="preload" as="image" type="image/webp" href="IMG/hero-horno.webp" imagesrcset="IMG/hero-horno-mobile.webp 768w, IMG/hero-horno.webp 1376w" imagesizes="100vw" fetchpriority="high">
 
     <!-- Datos Estructurados Schema.org (JSON-LD) para posicionamiento en Google -->
     <script type="application/ld+json">
@@ -43,7 +50,9 @@
       "@context": "https://schema.org",
       "@type": "HomeAndConstructionBusiness",
       "name": "Montajes Sur",
-      "image": "IMG/Montaje Sur LOGO.png",
+      "url": "https://www.montajessur.com.ar/",
+      "logo": "https://www.montajessur.com.ar/IMG/logo-montajes-sur.png",
+      "image": "https://www.montajessur.com.ar/IMG/og-logo.jpg",
       "description": "Empresa especializada con más de 50 años de experiencia en la construcción, reparación y mantenimiento de hornos industriales, revestimientos refractarios, aislación térmica y montajes industriales.",
       "telephone": "+54 9 11 6634-0462",
       "email": "info@montajessur.com",
@@ -119,18 +128,20 @@
     }
     </script>
 
-    <!-- Fuentes de Google -->
+    <!-- Fuentes de Google (solo pesos utilizados) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
     <!-- Estilos CSS Vanilla -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/css/style.css?v=2">
 </head>
 <body>
 
+    <a href="#inicio" class="skip-link">Saltar al contenido principal</a>
+
     <!-- Overlay oscuro de fondo para cuando el menú móvil esté abierto -->
-    <div class="nav-overlay" id="nav-overlay"></div>
+    <div class="nav-overlay" id="nav-overlay" aria-hidden="true"></div>
 
     <!-- =========================================================================
          HEADER / BARRA DE NAVEGACIÓN
@@ -139,11 +150,14 @@
         <div class="container nav-container">
             <!-- Logotipo Oficial Montajes Sur -->
             <a href="#inicio" class="brand-logo" aria-label="Montajes Sur Inicio">
-                <img src="IMG/Montaje Sur LOGO.png" alt="Montajes Sur - Hornos Industriales" class="site-logo-img">
+                <picture>
+                    <source srcset="IMG/logo-montajes-sur.webp" type="image/webp">
+                    <img src="IMG/logo-montajes-sur.png" alt="Montajes Sur - Hornos Industriales" width="560" height="199" class="site-logo-img" decoding="async">
+                </picture>
             </a>
 
             <!-- Menú de navegación (Desktop y Mobile) -->
-            <nav class="nav-menu" id="nav-menu">
+            <nav class="nav-menu" id="nav-menu" aria-label="Navegación principal">
                 <a href="#inicio" class="nav-link active">Inicio</a>
                 <a href="#servicios" class="nav-link">Servicios</a>
                 <a href="#nosotros" class="nav-link">Sobre nosotros</a>
@@ -151,7 +165,7 @@
                 <a href="#contacto" class="nav-link">Contacto</a>
                 <!-- Botón WhatsApp dentro del menú móvil desplegable -->
                 <a id="nav-whatsapp-mobile-btn" href="https://wa.me/5491166340462?text=Hola%20Montajes%20Sur,%20quisiera%20hacer%20una%20consulta" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-outline mobile-menu-whatsapp">
-                    <svg viewBox="0 0 24 24">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19.01L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67Z"/>
                     </svg>
                     <span>Contactanos por WhatsApp</span>
@@ -160,14 +174,14 @@
 
             <!-- Botón WhatsApp Desktop -->
             <a id="nav-whatsapp-btn" href="https://wa.me/5491166340462?text=Hola%20Montajes%20Sur,%20quisiera%20hacer%20una%20consulta" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-outline nav-cta-btn">
-                <svg viewBox="0 0 24 24">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19.01L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67Z"/>
                 </svg>
                 <span>Contactanos por WhatsApp</span>
             </a>
 
             <!-- Botón Hamburguesa para Móvil -->
-            <button class="hamburger-btn" id="hamburger-btn" aria-label="Abrir menú de navegación" aria-expanded="false">
+            <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="nav-menu">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -181,14 +195,20 @@
              ========================================================================= -->
         <section class="hero-section" id="inicio">
             <!-- Imagen de fondo con degradado fundido -->
-            <div class="hero-background-wrapper">
+            <div class="hero-background-wrapper" aria-hidden="true">
                 <div class="hero-overlay"></div>
-                <img 
-                    src="IMG/hero-horno.jpg" 
-                    alt="Interior de horno industrial con revestimiento refractario e iluminación de trabajo" 
-                    class="hero-bg-image"
-                    onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?auto=format&fit=crop&w=1600&q=80'"
-                >
+                <picture>
+                    <source srcset="IMG/hero-horno-mobile.webp 768w, IMG/hero-horno.webp 1376w" sizes="100vw" type="image/webp">
+                    <img
+                        src="IMG/hero-horno.jpg"
+                        alt="Interior de horno industrial con revestimiento refractario e iluminación de trabajo"
+                        width="1376"
+                        height="768"
+                        class="hero-bg-image"
+                        fetchpriority="high"
+                        decoding="sync"
+                    >
+                </picture>
             </div>
 
             <div class="container">
@@ -204,7 +224,7 @@
                     </p>
                     <a href="#servicios" class="btn-primary-blue">
                         <span>Nuestros Servicios</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <line x1="5" y1="12" x2="19" y2="12"></line>
                             <polyline points="12 5 19 12 12 19"></polyline>
                         </svg>
@@ -216,8 +236,9 @@
         <!-- =========================================================================
              FRANJA BLANCA: LOS 6 SERVICIOS PRINCIPALES
              ========================================================================= -->
-        <section class="services-strip" id="servicios">
+        <section class="services-strip" id="servicios" aria-labelledby="servicios-heading">
             <div class="container">
+                <h2 id="servicios-heading" class="sr-only">Nuestros Servicios Industriales</h2>
                 <div class="services-grid">
 
                     <!-- Tarjeta 1: Revestimientos refractarios -->
@@ -328,12 +349,19 @@
                     <!-- Columna Derecha: Imagen Industrial Destacada -->
                     <div class="about-showcase-box">
                         <div class="about-image-wrapper">
-                            <img 
-                                src="IMG/sobre-nosotros.jpg" 
-                                alt="Instalaciones y hornos industriales Montajes Sur" 
-                                class="about-showcase-img"
-                                onerror="this.onerror=null;this.src='IMG/hero-horno.jpg'"
-                            >
+                            <picture>
+                                <source srcset="IMG/sobre-nosotros.webp" type="image/webp">
+                                <img
+                                    src="IMG/sobre-nosotros.jpg"
+                                    alt="Instalaciones y hornos industriales Montajes Sur"
+                                    width="1024"
+                                    height="576"
+                                    class="about-showcase-img"
+                                    loading="lazy"
+                                    decoding="async"
+                                    onerror="this.onerror=null;this.src='IMG/hero-horno.jpg'"
+                                >
+                            </picture>
                         </div>
                     </div>
 
@@ -346,7 +374,7 @@
              ========================================================================= -->
         <section class="works-section" id="trabajos">
             <div class="container">
-                
+
                 <div class="section-heading-center">
                     <span class="section-pretitle">EXPERIENCIA Y PORTAFOLIO</span>
                     <h2 class="section-title-large">
@@ -360,23 +388,35 @@
                 <!-- Grilla de Tarjetas Grandes (se llena dinámicamente desde Supabase) -->
                 <div class="gallery-grid-large" id="trabajos-grid">
                     <!-- Tarjeta 1: Revestimientos refractarios -->
-                    <div class="gallery-card">
-                        <img 
-                            src="IMG/hero-horno.jpg" 
-                            alt="Revestimientos refractarios en interior de horno" 
-                            class="gallery-card-img"
-                        >
+                    <div class="gallery-card" role="button" tabindex="0" data-job-index="0" title="Hacé clic para ver las fotos">
+                        <picture>
+                            <source srcset="IMG/hero-horno-mobile.webp" type="image/webp">
+                            <img
+                                src="IMG/hero-horno.jpg"
+                                alt="Revestimientos refractarios en interior de horno"
+                                width="768"
+                                height="429"
+                                class="gallery-card-img"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                        </picture>
                         <div class="gallery-card-overlay">
                             <span class="gallery-card-label">Revestimientos refractarios</span>
                         </div>
                     </div>
 
                     <!-- Tarjeta 2: Fundición de hierro -->
-                    <div class="gallery-card">
-                        <img 
-                            src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" 
-                            alt="Horno de fundición de hierro al rojo vivo" 
+                    <div class="gallery-card" role="button" tabindex="0" data-job-index="1" title="Hacé clic para ver las fotos">
+                        <img
+                            src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80"
+                            alt="Horno de fundición de hierro al rojo vivo"
+                            width="800"
+                            height="550"
                             class="gallery-card-img"
+                            loading="lazy"
+                            decoding="async"
+                            onerror="this.onerror=null;this.src='IMG/hero-horno.jpg'"
                         >
                         <div class="gallery-card-overlay">
                             <span class="gallery-card-label">Fundición de hierro</span>
@@ -384,11 +424,16 @@
                     </div>
 
                     <!-- Tarjeta 3: Crematorio -->
-                    <div class="gallery-card">
-                        <img 
-                            src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=800&q=80" 
-                            alt="Instalación de horno crematorio industrial" 
+                    <div class="gallery-card" role="button" tabindex="0" data-job-index="2" title="Hacé clic para ver las fotos">
+                        <img
+                            src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=800&q=80"
+                            alt="Instalación de horno crematorio industrial"
+                            width="800"
+                            height="550"
                             class="gallery-card-img"
+                            loading="lazy"
+                            decoding="async"
+                            onerror="this.onerror=null;this.src='IMG/sobre-nosotros.jpg'"
                         >
                         <div class="gallery-card-overlay">
                             <span class="gallery-card-label">Crematorio</span>
@@ -396,11 +441,16 @@
                     </div>
 
                     <!-- Tarjeta 4: Fundición de aluminio -->
-                    <div class="gallery-card">
-                        <img 
-                            src="https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=80" 
-                            alt="Fundición y colada de metal incandescente" 
+                    <div class="gallery-card" role="button" tabindex="0" data-job-index="3" title="Hacé clic para ver las fotos">
+                        <img
+                            src="https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=80"
+                            alt="Fundición y colada de metal incandescente"
+                            width="800"
+                            height="550"
                             class="gallery-card-img"
+                            loading="lazy"
+                            decoding="async"
+                            onerror="this.onerror=null;this.src='IMG/hero-horno.jpg'"
                         >
                         <div class="gallery-card-overlay">
                             <span class="gallery-card-label">Fundición de aluminio</span>
@@ -419,16 +469,21 @@
                 <div class="cta-banner-grid">
                     <!-- Imagen miniatura industrial de vigas y planta -->
                     <div class="cta-banner-image-box">
-                        <img 
-                            src="https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=600&q=80" 
-                            alt="Estructura metálica e industrial" 
+                        <img
+                            src="https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=600&q=80"
+                            alt="Estructura metálica e industrial"
+                            width="600"
+                            height="300"
                             class="cta-banner-img"
+                            loading="lazy"
+                            decoding="async"
+                            onerror="this.onerror=null;this.src='IMG/sobre-nosotros.jpg'"
                         >
                     </div>
 
                     <!-- Texto del Banner -->
                     <div class="cta-banner-text">
-                        <span class="section-pretitle" style="margin-bottom: 6px;">¿TENÉS UN PROYECTO?</span>
+                        <span class="section-pretitle cta-pretitle">¿TENÉS UN PROYECTO?</span>
                         <h2 class="cta-banner-title">
                             Estamos para <span class="accent-blue">ayudarte</span>
                         </h2>
@@ -440,7 +495,7 @@
                     <!-- Botón WhatsApp de Acción Directa -->
                     <div class="cta-banner-btn-box">
                         <a id="cta-whatsapp-btn" href="https://wa.me/5491166340462?text=Hola%20Montajes%20Sur,%20tengo%20un%20proyecto%20y%20quisiera%20asesoramiento" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-solid">
-                            <svg viewBox="0 0 24 24">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19.01L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67Z"/>
                             </svg>
                             <span>WhatsApp</span>
@@ -459,8 +514,11 @@
             <div class="footer-grid">
                 <!-- Columna Marca -->
                 <div class="footer-col-brand">
-                    <a href="#inicio" class="brand-logo" style="margin-bottom: 12px;" aria-label="Montajes Sur Inicio">
-                        <img src="IMG/Montaje Sur LOGO.png" alt="Montajes Sur - Hornos Industriales" class="site-logo-img footer-logo-img">
+                    <a href="#inicio" class="brand-logo footer-brand-logo" aria-label="Montajes Sur Inicio">
+                        <picture>
+                            <source srcset="IMG/logo-montajes-sur.webp" type="image/webp">
+                            <img src="IMG/logo-montajes-sur.png" alt="Montajes Sur - Hornos Industriales" width="560" height="199" class="site-logo-img footer-logo-img" loading="lazy" decoding="async">
+                        </picture>
                     </a>
                     <p class="footer-brand-text">
                         Ingeniería, construcción, reparación y mantenimiento de hornos industriales, crematorios y equipos térmicos de alta exigencia.
@@ -469,7 +527,7 @@
 
                 <!-- Columna Enlaces Rápidos -->
                 <div>
-                    <h4 class="footer-col-title">Navegación</h4>
+                    <h3 class="footer-col-title">Navegación</h3>
                     <ul class="footer-links">
                         <li><a href="#inicio">Inicio</a></li>
                         <li><a href="#servicios">Servicios</a></li>
@@ -481,7 +539,7 @@
 
                 <!-- Columna Especialidades -->
                 <div>
-                    <h4 class="footer-col-title">Servicios</h4>
+                    <h3 class="footer-col-title">Servicios</h3>
                     <ul class="footer-links">
                         <li><a href="#servicios">Revestimientos refractarios</a></li>
                         <li><a href="#servicios">Hornos crematorios</a></li>
@@ -493,19 +551,21 @@
 
                 <!-- Columna Contacto -->
                 <div>
-                    <h4 class="footer-col-title">Atención Técnica</h4>
+                    <h3 class="footer-col-title">Atención Técnica</h3>
                     <div class="footer-contact-item">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                        <a id="footer-telefono-link" href="https://wa.me/5491166340462?text=Hola%20Montajes%20Sur,%20quisiera%20hacer%20una%20consulta" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        <a id="footer-telefono-link" href="https://wa.me/5491166340462?text=Hola%20Montajes%20Sur,%20quisiera%20hacer%20una%20consulta" target="_blank" rel="noopener noreferrer" class="footer-contact-link">
                             <span id="footer-telefono">Tel / WhatsApp: 11 6634-0462</span>
                         </a>
                     </div>
                     <div class="footer-contact-item">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                        <span id="footer-email">info@montajessur.com</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        <a id="footer-email-link" href="mailto:info@montajessur.com" class="footer-contact-link">
+                            <span id="footer-email">info@montajessur.com</span>
+                        </a>
                     </div>
                     <div class="footer-contact-item">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                         <span id="footer-cobertura">Cobertura y servicio en toda la región</span>
                     </div>
                 </div>
@@ -521,30 +581,30 @@
     <!-- =========================================================================
          VISOR MODAL / LIGHTBOX PARA VISUALIZAR TRABAJOS Y SUS FOTOS
          ========================================================================= -->
-    <div id="lightbox-modal" class="lightbox-overlay" aria-hidden="true" role="dialog">
+    <div id="lightbox-modal" class="lightbox-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+        <button type="button" id="lightbox-close-btn" class="lightbox-close-btn" aria-label="Cerrar visor">&times;</button>
+
         <div class="lightbox-container">
-            <button id="lightbox-close-btn" class="lightbox-close-btn" aria-label="Cerrar visor">&times;</button>
-            
-            <div class="lightbox-main-img-wrap">
-                <button id="lightbox-prev-btn" class="lightbox-nav-btn lightbox-prev-btn" aria-label="Foto anterior">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20">
+            <div class="lightbox-main-img-wrap" id="lightbox-img-wrap">
+                <button type="button" id="lightbox-prev-btn" class="lightbox-nav-btn lightbox-prev-btn" aria-label="Foto anterior">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20" aria-hidden="true">
                         <polyline points="15 18 9 12 15 6"></polyline>
                     </svg>
                 </button>
 
-                <img id="lightbox-current-img" src="" alt="Trabajo realizado" class="lightbox-main-img">
+                <img id="lightbox-current-img" alt="Trabajo realizado" class="lightbox-main-img">
 
-                <button id="lightbox-next-btn" class="lightbox-nav-btn lightbox-next-btn" aria-label="Foto siguiente">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20">
+                <button type="button" id="lightbox-next-btn" class="lightbox-nav-btn lightbox-next-btn" aria-label="Foto siguiente">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20" aria-hidden="true">
                         <polyline points="9 18 15 12 9 6"></polyline>
                     </svg>
                 </button>
             </div>
 
             <div class="lightbox-info">
-                <div>
+                <div class="lightbox-info-text">
                     <h3 id="lightbox-title" class="lightbox-title">Título del trabajo</h3>
-                    <p id="lightbox-desc" style="font-size: 0.85rem; color: var(--color-text-gray); margin-top: 4px;"></p>
+                    <p id="lightbox-desc" class="lightbox-desc"></p>
                 </div>
                 <span id="lightbox-counter" class="lightbox-counter">1 / 1</span>
             </div>
@@ -555,16 +615,14 @@
 
     <!-- Botón flotante de WhatsApp (Accesible en todo momento en móvil y escritorio) -->
     <a href="https://wa.me/5491166340462?text=Hola%20Montajes%20Sur,%20quisiera%20hacer%20una%20consulta" class="whatsapp-floating-btn" id="floating-whatsapp-btn" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
-        <svg viewBox="0 0 24 24">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19.01L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67Z"/>
         </svg>
     </a>
 
-    <!-- Supabase JS Client y Conexión -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-client.js"></script>
-
-    <!-- Lógica JavaScript Vanilla para navegación y menú hamburguesa -->
-    <script src="script.js"></script>
+    <!-- Supabase JS Client y Conexión (defer para no bloquear el renderizado inicial) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="assets/js/supabase-client.js?v=2"></script>
+    <script defer src="assets/js/script.js?v=2"></script>
 </body>
 </html>

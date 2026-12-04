@@ -3,8 +3,9 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /admin/
+Disallow: /admin.html
 Disallow: /login.html
+Disallow: /sql/
 
 # Sitemap oficial
 Sitemap: https://www.montajessur.com.ar/sitemap.xml
-
